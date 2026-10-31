@@ -66,7 +66,7 @@ impl AppHandler {
     }
     
     fn init(&mut self) -> Result<()> {
-        if (self.window_options.init_first_window) {
+        if self.window_options.init_first_window {
             self.windows.push(self.window_builder.build());
         }
         Ok(())
@@ -76,7 +76,7 @@ impl AppHandler {
         self.init()?;
         self.event_loop.take()
             .ok_or(StartLoopError::EventLoopAlreadyConsumedError)?
-            .run_app(&mut self)
+            .run_app(self)
             .map_err(|e| StartLoopError::EventLoopRunAppError(e))?;
         Ok(())
     }
@@ -110,21 +110,31 @@ impl AppHandler {
         Ok(&mut self.windows[idx])
     }
     
+    // Every window matching `id` (a mask can match several) ; errors if none match
+    fn matching_windows_mut(&mut self, id: WindowIdentifier) -> Result<impl Iterator<Item = &mut WindowObject>> {
+        if !self.windows.iter().any(|obj| obj.check_match(id)) {
+            return Err(WindowError::WindowNotFoundError(id).into());
+        }
+        Ok(self.windows.iter_mut().filter(move |obj| obj.check_match(id)))
+    }
+
     // PRIVATE FUNCTIONS (called from the event loop ; no return value)
     fn resume_window(&mut self, event_loop: &ActiveEventLoop, id: WindowIdentifier) -> Result<()> {
-        let window = self.get_window_mut(id)?;
-        window.resume(event_loop)?;
+        for window in self.matching_windows_mut(id)? {
+            window.resume(event_loop)?;
+        }
         Ok(())
     }
-    
+
     fn suspend_window(&mut self, id: WindowIdentifier) -> Result<()> {
-        let window = self.get_window_mut(id)?;
-        window.suspend()?;
+        for window in self.matching_windows_mut(id)? {
+            window.suspend()?;
+        }
         Ok(())
     }
-    
+
     fn create_window(&mut self) -> Result<()> {
-        let mut window_obj = self.window_builder.build();
+        let window_obj = self.window_builder.build();
         self.windows.push(window_obj);
         Ok(())
     }
@@ -158,7 +168,7 @@ impl ApplicationHandler<AppEvents> for AppHandler {
             AppEvents::CreateWindow => {
                 self.create_window()
             },
-            AppEvents::CreateAndResumeWindow(id) => {
+            AppEvents::CreateAndResumeWindow(_id) => {
                 self.create_and_resume_window(event_loop)
             },
             AppEvents::ResumeWindow(id) => {

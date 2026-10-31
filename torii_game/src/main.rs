@@ -1,34 +1,18 @@
-use std::sync::{Arc, Mutex};
-use torii_engine::*;
+use std::time::Duration;
+use torii_engine::application_handler::{AppEvents, AppHandler, WindowIdentifier};
 use anyhow::Result;
 
 fn main() -> Result<()> {
-    let app = application_handler::AppHandler::new()?;
-    let app = Arc::new(Mutex::new(app));
-    
-    let event_loop = std::thread::spawn(move || {
-        let main_loop = move || -> Result<()> {
-            app.lock()?.
-            app.lock()?.start_loop()?; // will permanently keep the lock due to start loop never returning -> need to get underlying event_loop with take then run manually here
-            Ok(())
-        };
-        
-        if let Err(err) = main_loop() {
-            
-        }
+    let mut app = AppHandler::new()?;
+    app.error_callback = Some(Box::new(|err| eprintln!("torii: {err}")));
+
+    // The event loop owns the main thread ; other threads talk to it through the proxy
+    let proxy = app.event_loop_proxy.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_secs(1));
+        let _ = proxy.send_event(AppEvents::CreateAndResumeWindow(WindowIdentifier::Mask(0b10)));
     });
-    
-    app.lock()?.send_event();
-    
-    
-    // app.send_event(AppEvents::CreateWindow {
-    //     attr: Some(WindowAttributes::default()
-    //         .with_title("Testing")
-    //         .with_position(LogicalPosition::new(0, 0))
-    //         .with_inner_size(LogicalSize::new(800, 600))),
-    //     mask: 0x1,
-    //     uuid: 1,
-    // })?;
-    
+
+    app.run_loop()?;
     Ok(())
 }

@@ -121,7 +121,7 @@ impl WindowObject {
     pub(super) fn check_match(&self, id: WindowIdentifier) -> bool {
         match id {
             WindowIdentifier::Mask(mask) => {
-                (self.mask & mask) > 1
+                (self.mask & mask) != 0
             }
             WindowIdentifier::UUID(uuid) => {
                 self.uuid == uuid
