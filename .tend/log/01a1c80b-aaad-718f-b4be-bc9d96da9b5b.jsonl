@@ -1,0 +1,2 @@
+{"batch":"01a1c80b-aaad-718f-b4be-bc9d96da9b5b","after":"01a1c465-4fe3-7027-8075-d05dd8ad4794","author":"user","at":1794357570221,"message":"Extends vg-paradigms (rust)"}
+{"op":"doc.set","path":"extends.toml","text":"baseline = \"vg-paradigms\"\nprofiles = [\"rust\"]\nmodules = []\n"}
