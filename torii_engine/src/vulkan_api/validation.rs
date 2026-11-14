@@ -20,7 +20,7 @@ pub struct DebugModule {
 
 impl DebugModule {
     pub fn new(entry: &Entry, instance: &Instance) -> Self {
-        let (debug_utils_loader, debug_messenger) = Self::setup_debug_utils(&entry, &instance);
+        let (debug_utils_loader, debug_messenger) = Self::setup_debug_utils(entry, instance);
         
         DebugModule {
             debug_utils_loader,
@@ -117,7 +117,7 @@ pub fn check_validation_layer_support(debug_module_prop: &DebugModuleProp, entry
                 }
             }
 
-            if is_layer_found == false {
+            if !is_layer_found {
                 return false;
             }
         }

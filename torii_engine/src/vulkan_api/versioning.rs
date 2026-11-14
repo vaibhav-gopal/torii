@@ -2,7 +2,7 @@
 pub use ash::vk::make_api_version;
 
 pub const ENGINE_VERSION: u32 = make_api_version(0, 0, 1, 0);
-pub const ENGINE_NAME: &'static str = "Torii Engine";
+pub const ENGINE_NAME: &str = "Torii Engine";
 
 pub struct VkAppInfo {
     engine_version: u32,

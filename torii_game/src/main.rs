@@ -1,3 +1,8 @@
+//! The game: starts the engine's application handler and drives its windows by
+//! sending it events; for now a test harness for the engine.
+//!
+//! tend: torii / torii_game
+
 use std::time::Duration;
 use torii_engine::application_handler::{AppEvents, AppHandler, WindowIdentifier};
 use anyhow::Result;

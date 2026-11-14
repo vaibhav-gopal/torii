@@ -1,4 +1,11 @@
-﻿pub mod validation;
+﻿//! Rendering through Vulkan: [`VkApp`] creates the instance (with validation
+//! layers and a debug messenger when asked), a surface for a winit window, picks
+//! a physical device with graphics and present queues, and creates the logical
+//! device.
+//!
+//! tend: torii / torii_engine / vulkan_api
+
+pub mod validation;
 pub mod utility;
 pub mod versioning;
 
@@ -72,7 +79,7 @@ impl VkApp {
     }
     
     pub fn attach_instance(&mut self, window: &Window) {
-        if self.vk_prop.debug_module_info.is_some() && validation::check_validation_layer_support(self.vk_prop.debug_module_info.as_ref().unwrap(), &self.entry) == false {
+        if self.vk_prop.debug_module_info.is_some() && !validation::check_validation_layer_support(self.vk_prop.debug_module_info.as_ref().unwrap(), &self.entry) {
             panic!("Validation layers requested, but not available!");
         }
 
@@ -137,7 +144,7 @@ impl VkApp {
             
             println!("{} devices (GPU) found with Vulkan Support", physical_devices.len());
             
-            if physical_devices.len() == 0 {
+            if physical_devices.is_empty() {
                 panic!("Failed to find GPUs (discrete or integrated) with Vulkan support!");
             }
 
@@ -151,11 +158,11 @@ impl VkApp {
                     device_queue_families
                 ) = self.get_physical_device_properties(device);
                 
-                if Self::check_physical_device(device_properties, device_features, device_queue_families) {
-                    if chosen_device.is_none() {
-                        chosen_device = Some(device);
-                        chosen_device_id = device_properties.device_id;
-                    }
+                if Self::check_physical_device(device_properties, device_features, device_queue_families)
+                    && chosen_device.is_none()
+                {
+                    chosen_device = Some(device);
+                    chosen_device_id = device_properties.device_id;
                 }
             }
             
@@ -283,36 +290,34 @@ impl VkApp {
                 .get_device_queue(graphics_queue_family_index.unwrap(), 0)
         };
         
+        let present_queue = unsafe {
+            logical_device
+                .get_device_queue(present_queue_family_index.unwrap(), 0)
+        };
+
         self.device = Some(logical_device);
         self.graphics_queue = Some(graphics_queue);
+        self.present_queue = Some(present_queue);
     }
     
-    fn find_graphics_queue_family(device_queue_families: &Vec<vk::QueueFamilyProperties>) -> Option<u32> {
-        let mut graphics_family_index = None;
-        let mut index = 0;
-        for &queue_family in device_queue_families {
-            if queue_family.queue_count > 0 && queue_family.queue_flags.contains(vk::QueueFlags::GRAPHICS) {
-                graphics_family_index = Some(index);
-                break;
-            }
-            index += 1;
-        }
-        graphics_family_index
+    fn find_graphics_queue_family(device_queue_families: &[vk::QueueFamilyProperties]) -> Option<u32> {
+        device_queue_families
+            .iter()
+            .position(|queue_family| queue_family.queue_count > 0 && queue_family.queue_flags.contains(vk::QueueFlags::GRAPHICS))
+            .map(|index| index as u32)
     }
 
-    fn find_present_queue_family(&self, device_queue_families: &Vec<vk::QueueFamilyProperties>) -> Option<u32> {
+    fn find_present_queue_family(&self, device_queue_families: &[vk::QueueFamilyProperties]) -> Option<u32> {
         let mut family_index = None;
-        let mut index = 0;
-        for &queue_family in device_queue_families {
+        for (index, &queue_family) in (0u32..).zip(device_queue_families) {
             let is_present_support = unsafe {
                 self.surface_loader.as_ref().unwrap().get_physical_device_surface_support(self.physical_device.unwrap(), index, self.surface.unwrap()).unwrap()
             };
-            
+
             if queue_family.queue_count > 0 && is_present_support {
                 family_index = Some(index);
                 break;
             }
-            index += 1;
         }
         family_index
     }

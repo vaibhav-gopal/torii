@@ -1,3 +1,10 @@
+//! The application and its windows: [`AppHandler`] owns winit's event loop on the
+//! main thread and creates, resumes, suspends and destroys windows. Other threads
+//! ask for those through the loop's proxy as [`AppEvents`]; errors raised inside
+//! the loop go to the game's error callback.
+//!
+//! tend: torii / torii_engine / application_handler
+
 pub use winit::window::{Window, WindowAttributes, WindowId};
 use winit::application::ApplicationHandler;
 pub use winit::dpi::{LogicalPosition, LogicalSize};
@@ -48,7 +55,7 @@ impl AppHandler {
     pub fn new() -> Result<Self> {
         let event_loop: EventLoop<AppEvents> = EventLoop::<AppEvents>::with_user_event()
             .build()
-            .map_err(|e| InitializationError::EventLoopCreationError(e))?;
+            .map_err(InitializationError::EventLoopCreationError)?;
         event_loop.set_control_flow(winit::event_loop::ControlFlow::Poll);
 
         let event_loop_proxy = event_loop.create_proxy();
@@ -77,7 +84,7 @@ impl AppHandler {
         self.event_loop.take()
             .ok_or(StartLoopError::EventLoopAlreadyConsumedError)?
             .run_app(self)
-            .map_err(|e| StartLoopError::EventLoopRunAppError(e))?;
+            .map_err(StartLoopError::EventLoopRunAppError)?;
         Ok(())
     }
     
@@ -143,7 +150,7 @@ impl AppHandler {
         let mut window_obj = self.window_builder.build();
         let window = event_loop
             .create_window(window_obj.attr.clone())
-            .map_err(|e| WindowError::WindowCreationError(e))?;
+            .map_err(WindowError::WindowCreationError)?;
         window_obj.state = WindowState::Active(window);
         self.windows.push(window_obj);
         Ok(())
