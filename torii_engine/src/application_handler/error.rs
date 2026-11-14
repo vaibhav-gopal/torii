@@ -1,8 +1,8 @@
-﻿use thiserror::Error;
 use anyhow;
+use thiserror::Error;
 
-use winit::error::{EventLoopError, OsError};
 use crate::application_handler::WindowIdentifier;
+use winit::error::{EventLoopError, OsError};
 
 #[derive(Error, Debug)]
 pub enum Error {
@@ -17,7 +17,7 @@ pub enum Error {
     #[error(transparent)]
     EventLoopProxyError(#[from] EventLoopProxyError),
     #[error(transparent)]
-    ContextError(#[from] anyhow::Error)
+    ContextError(#[from] anyhow::Error),
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
@@ -25,8 +25,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 #[derive(Error, Debug)]
 pub enum InitializationError {
     #[error("Failed to create event loop")]
-    EventLoopCreationError(#[from] EventLoopError)
-    
+    EventLoopCreationError(#[from] EventLoopError),
 }
 
 #[derive(Error, Debug)]
@@ -34,7 +33,7 @@ pub enum StartLoopError {
     #[error("Event loop has already been used and taken!")]
     EventLoopAlreadyConsumedError,
     #[error("Failed to run app")]
-    EventLoopRunAppError(#[from] EventLoopError)
+    EventLoopRunAppError(#[from] EventLoopError),
 }
 
 #[derive(Error, Debug)]

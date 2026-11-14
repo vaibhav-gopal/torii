@@ -1,5 +1,5 @@
-﻿pub use ash::vk::{API_VERSION_1_0, API_VERSION_1_1, API_VERSION_1_2, API_VERSION_1_3};
 pub use ash::vk::make_api_version;
+pub use ash::vk::{API_VERSION_1_0, API_VERSION_1_1, API_VERSION_1_2, API_VERSION_1_3};
 
 pub const ENGINE_VERSION: u32 = make_api_version(0, 0, 1, 0);
 pub const ENGINE_NAME: &str = "Torii Engine";
@@ -28,7 +28,7 @@ impl VkAppInfo {
             app_name,
         }
     }
-    
+
     // GETTERS
 
     pub fn app_name(&self) -> &'static str {

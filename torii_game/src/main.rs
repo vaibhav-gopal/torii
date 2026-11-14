@@ -3,9 +3,9 @@
 //!
 //! tend: torii / torii_game
 
+use anyhow::Result;
 use std::time::Duration;
 use torii_engine::application_handler::{AppEvents, AppHandler, WindowIdentifier};
-use anyhow::Result;
 
 fn main() -> Result<()> {
     let mut app = AppHandler::new()?;
@@ -15,7 +15,9 @@ fn main() -> Result<()> {
     let proxy = app.event_loop_proxy.clone();
     std::thread::spawn(move || {
         std::thread::sleep(Duration::from_secs(1));
-        let _ = proxy.send_event(AppEvents::CreateAndResumeWindow(WindowIdentifier::Mask(0b10)));
+        let _ = proxy.send_event(AppEvents::CreateAndResumeWindow(WindowIdentifier::Mask(
+            0b10,
+        )));
     });
 
     app.run_loop()?;

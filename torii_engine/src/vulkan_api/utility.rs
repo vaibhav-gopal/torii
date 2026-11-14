@@ -1,4 +1,4 @@
-﻿use std::ffi::CStr;
+use std::ffi::CStr;
 use std::os::raw::c_char;
 
 pub fn vk_to_string(raw_string_array: &[c_char]) -> String {
@@ -6,7 +6,7 @@ pub fn vk_to_string(raw_string_array: &[c_char]) -> String {
         let pointer = raw_string_array.as_ptr();
         CStr::from_ptr(pointer)
     };
-    
+
     raw_string
         .to_str()
         .expect("Failed to convert vulkan raw string.")
