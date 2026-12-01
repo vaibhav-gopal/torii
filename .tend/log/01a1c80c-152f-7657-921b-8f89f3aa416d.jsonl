@@ -1,2 +1,0 @@
-{"batch":"01a1c80c-152f-7657-921b-8f89f3aa416d","after":"01a1c80b-aaad-718f-b4be-bc9d96da9b5b","author":"user","at":1794357597487,"message":"Licensed GPL-3.0-only WITH AdditionRef-Open-Project-Exception-1.0 OR LicenseRef-Royalty-Free-1.0 OR LicenseRef-Commercial-1.0"}
-{"op":"doc.set","path":"extends.toml","text":"baseline = \"vg-paradigms\"\nprofiles = [\"rust\"]\nmodules = []\n\n[license]\ncombo = \"library\"\n"}

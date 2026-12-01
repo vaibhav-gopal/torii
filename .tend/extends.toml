@@ -1,6 +1,0 @@
-baseline = "vg-paradigms"
-profiles = ["rust"]
-modules = []
-
-[license]
-combo = "library"
