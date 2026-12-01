@@ -1,9 +1,0 @@
-{"batch":"01a1c465-5001-7546-bcf9-5ac3ff56ab44","author":"user","at":1794296336385,"message":"read README.md"}
-{"op":"doc.create","title":"TODO","kind":"written","source":"README.md"}
-{"op":"block.add","id":"01a1c465-5001-7546-bcf9-5abd34504c63","section":null,"index":0,"text":"﻿# Torii"}
-{"op":"block.add","id":"01a1c465-5001-7546-bcf9-5abe22e1a1e7","section":null,"index":1,"text":"Torii is a WIP and mainly for personal use at the moment\n> Very incomplete at the moment (baby steps)"}
-{"op":"block.add","id":"01a1c465-5001-7546-bcf9-5abf3f2be411","section":null,"index":2,"text":"Torii ***aims to be*** a lightweight, modular, cross-platform **game engine** and **graphics visualization** api."}
-{"op":"block.add","id":"01a1c465-5001-7546-bcf9-5ac02954a54e","section":null,"index":3,"text":"Torii uses the **Vulkan Graphics API** and is built in **Rust**."}
-{"op":"section.add","id":"01a1c465-5001-7546-bcf9-5ac1dd7c400a","parent":null,"index":4,"title":"TODO"}
-{"op":"block.add","id":"01a1c465-5001-7546-bcf9-5ac2f34f059e","section":"01a1c465-5001-7546-bcf9-5ac1dd7c400a","index":0,"text":"- [x] basic windowing and context creation\n- [ ] abstracted instance, physical and logical device creation\n- [ ] abstracted queue and pipeline creation (default graphics pipeline)\n- [ ] abstracted surface, and swapchain creation\n- [ ] Test a basic game\n  - [ ] create very minimal ECS system\n  - [ ] dynamically render primitive meshes\n  - [ ] load textures and mipmapping support\n  - [ ] load models from external software (blender)\n- [ ] abstracted features to include mesh shader pipeline\n- [ ] abstracted features to include compute shader support\n- [ ] create build system to compile engine with application code (dylib?)"}
-{"op":"doc.made_from","basis":[{"of":"README.md","at":"sha256:543ba352e7871fe4fa090d05","checked":"2026-11-10"}]}
