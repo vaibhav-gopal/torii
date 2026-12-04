@@ -2,8 +2,6 @@
 //! layers and a debug messenger when asked), a surface for a winit window, picks
 //! a physical device with graphics and present queues, and creates the logical
 //! device.
-//!
-//! tend: torii / torii_engine / vulkan_api
 
 pub mod utility;
 pub mod validation;

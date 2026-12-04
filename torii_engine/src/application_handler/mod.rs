@@ -2,8 +2,6 @@
 //! main thread and creates, resumes, suspends and destroys windows. Other threads
 //! ask for those through the loop's proxy as [`AppEvents`]; errors raised inside
 //! the loop go to the game's error callback.
-//!
-//! tend: torii / torii_engine / application_handler
 
 use winit::application::ApplicationHandler;
 pub use winit::dpi::{LogicalPosition, LogicalSize};
